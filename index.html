@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Bhavin Kothari – Omnichannel Technology & Business Leader | CIO & Head of Supply Chain & Logistics @ Ace Turtle">
+    <title>Bhavin Kothari · CIO &amp; Omnichannel Technology Leader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" defer></script>
+
+    <style>
+        :root {
+            --gold: #c9a84c;
+            --gold-dim: rgba(201, 168, 76, 0.12);
+            --gold-glow: rgba(201, 168, 76, 0.22);
+            --gold-line: rgba(201, 168, 76, 0.25);
+            --blue: #5ba4d4;
+            --blue-dim: rgba(91, 164, 212, 0.1);
+            --bg: #080c14;
+            --bg2: #0d1321;
+            --bg3: #111827;
+            --surface: rgba(17, 24, 39, 0.9);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.06);
+            --border-gold: rgba(201, 168, 76, 0.2);
+            --radius: 14px;
+            --radius-sm: 8px;
+            --nav-h: 64px;
+        }
+
+        [data-theme="light"] {
+            --bg: #f0f2f7;
+            --bg2: #e8eaf1;
+            --bg3: #dfe2ed;
+            --surface: rgba(255, 255, 255, 0.92);
+            --text: #0f172a;
+            --muted: #475569;
+            --border: rgba(0, 0, 0, 0.07);
+            --border-gold: rgba(160, 110, 20, 0.25);
+            --gold: #9a6e10;
+            --gold-dim: rgba(154, 110, 16, 0.1);
+            --gold-glow: rgba(154, 110, 16, 0.18);
+            --gold-line: rgba(154, 110, 16, 0.22);
+            --blue: #1d6fa0;
+            --blue-dim: rgba(29, 111, 160, 0.08);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-line);
+            border-radius: 4px;
+        }
+
+        body {
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            transition: background .3s, color .3s;
+        }
+
+        /* ─── CANVAS BG ─── */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ─── NAV ─── */
+        .header-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 max(20px, env(safe-area-inset-left));
+            background: rgba(8, 12, 20, 0.84);
+            backdrop-filter: blur(18px) saturate(1.4);
+            -webkit-backdrop-filter: blur(18px) saturate(1.4);
+            border-bottom: 1px solid var(--border);
+            z-index: 200;
+            transition: background .3s;
+        }
+
+        [data-theme="light"] .header-nav {
+            background: rgba(240, 242, 247, 0.9);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .brand-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+            object-position: top center;
+            background: var(--bg3);
+            box-shadow: 0 0 12px var(--gold-glow);
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: .4px;
+            color: var(--text);
+            line-height: 1.1;
+        }
+
+        .brand-name em {
+            font-style: normal;
+            color: var(--gold);
+        }
+
+        .brand-sub {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-theme {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border-gold);
+            background: var(--gold-dim);
+            color: var(--gold);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .95rem;
+            transition: background .2s, box-shadow .2s;
+            flex-shrink: 0;
+        }
+
+        .btn-theme:hover {
+            background: var(--gold-glow);
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .btn-cv {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--gold);
+            color: #000;
+            font-weight: 700;
+            font-size: .78rem;
+            letter-spacing: .5px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: opacity .2s, transform .2s;
+            white-space: nowrap;
+        }
+
+        [data-theme="light"] .btn-cv {
+            color: #fff;
+        }
+
+        .btn-cv:hover {
+            opacity: .9;
+            transform: translateY(-1px);
+        }
+
+        .btn-cv i {
+            font-size: .85rem;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: min(56vh, 460px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: calc(var(--nav-h) + 46px) 20px 52px;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(440px, 75%);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+        }
+
+        .hero-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            animation: heroFadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .accolade-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: .4px;
+            color: var(--gold);
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .hero-name {
+            font-size: clamp(2.1rem, 6vw, 3.6rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--text) 40%, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 14px;
+            animation: heroFadeDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both 0.08s;
+        }
+
+        .hero-role {
+            font-family: 'Fira Code', monospace;
+            font-size: clamp(.85rem, 2.4vw, 1.05rem);
+            color: var(--gold);
+            font-weight: 500;
+            letter-spacing: .3px;
+            min-height: 28px;
+            margin-bottom: 16px;
+            animation: fadeIn 0.8s ease both 0.18s;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: var(--gold);
+            margin-left: 2px;
+            vertical-align: -.1em;
+            animation: blink .7s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .hero-bio {
+            max-width: 720px;
+            color: var(--muted);
+            font-size: clamp(.9rem, 2.1vw, 1.02rem);
+            line-height: 1.72;
+            animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both 0.28s;
+        }
+
+        .hero-brands {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            max-width: 760px;
+            animation: fadeIn 0.9s ease both 0.38s;
+        }
+
+        .hero-brands-label {
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--muted);
+            margin-right: 4px;
+        }
+
+        .brand-chip {
+            font-size: .74rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: var(--blue-dim);
+            color: var(--blue);
+            border: 1px solid rgba(91, 164, 212, 0.18);
+        }
+
+        /* ─── MOBILE CONTACT STRIP ─── */
+        .contact-strip {
+            display: none;
+            background: var(--bg2);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 20px;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeIn 0.8s ease both 0.4s;
+        }
+
+        .contact-pill {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: .82rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-gold);
+            background: var(--gold-dim);
+            transition: color .2s, background .2s;
+        }
+
+        .contact-pill i {
+            color: var(--gold);
+            font-size: .9rem;
+        }
+
+        .contact-pill:hover {
+            color: var(--text);
+            background: var(--gold-glow);
+        }
+
+        /* ─── LAYOUT ─── */
+        .layout {
+            max-width: 1260px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 32px;
+            padding: 36px 24px 80px;
+            align-items: start;
+            animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) both 0.45s;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            position: sticky;
+            top: calc(var(--nav-h) + 24px);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar-card {
+            background: var(--surface);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius);
+            padding: 20px 18px;
+            backdrop-filter: blur(12px);
+        }
+
+        .profile-mini {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-mini img {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 14px var(--gold-glow);
+            flex-shrink: 0;
+        }
+
+        .profile-mini-info h3 {
+            font-size: .96rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .profile-mini-info span {
+            font-size: .75rem;
+            color: var(--gold);
+            font-weight: 600;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .sidebar-label {
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: .84rem;
+            font-weight: 500;
+            text-decoration: none;
+            word-break: break-word;
+            transition: color .2s, transform .2s;
+        }
+
+        .contact-link i {
+            color: var(--gold);
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .contact-link:hover {
+            color: var(--text);
+            transform: translateX(4px);
+        }
+
+        .sidebar-nav-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .side-tab {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: .875rem;
+            font-weight: 600;
+            color: var(--muted);
+            border: 1px solid transparent;
+            background: transparent;
+            text-align: left;
+            width: 100%;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .side-tab i {
+            font-size: .9rem;
+            width: 18px;
+            text-align: center;
+            color: var(--muted);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .side-tab::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%) scaleY(0);
+            width: 3px;
+            height: 50%;
+            background: var(--gold);
+            border-radius: 0 4px 4px 0;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .side-tab:hover {
+            color: var(--text);
+            background: var(--gold-dim);
+            transform: translateX(6px);
+        }
+
+        .side-tab:hover::after {
+            transform: translateY(-50%) scaleY(1);
+        }
+
+        .side-tab:hover i {
+            color: var(--gold);
+            transform: scale(1.15) translateX(2px);
+        }
+
+        .side-tab.active {
+            color: #000;
+            background: linear-gradient(135deg, var(--gold) 0%, #e2be5a 100%);
+            font-weight: 700;
+            transform: translateX(8px);
+            box-shadow: 0 4px 12px var(--gold-glow);
+        }
+
+        [data-theme="light"] .side-tab.active {
+            color: #fff;
+            background: linear-gradient(135deg, var(--gold) 0%, #b88d2f 100%);
+        }
+
+        .side-tab.active i {
+            color: inherit;
+        }
+
+        .side-tab.active::after {
+            display: none;
+        }
+
+        /* ─── CONTENT ─── */
+        .content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 38px 36px;
+            backdrop-filter: blur(12px);
+            min-height: 540px;
+            min-width: 0;
+        }
+
+        .panel {
+            display: none;
+            animation: fadeUp .35s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroFadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ─── SECTION HEADING ─── */
+        .sec-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 26px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sec-title .ico {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: .9rem;
+            flex-shrink: 0;
+        }
+
+        .sub-heading {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 28px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sub-heading i {
+            color: var(--gold);
+        }
+
+        /* ─── STATS ─── */
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 18px 12px;
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius);
+            background: linear-gradient(to bottom, var(--gold-dim), transparent);
+            transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+        }
+
+        .stat-box:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px var(--gold-glow);
+        }
+
+        .stat-val {
+            display: block;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 4px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-label {
+            font-size: .68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+        }
+
+        /* ─── OVERVIEW QUOTE & CARDS ─── */
+        .exec-summary-card {
+            background: linear-gradient(135deg, var(--gold-dim), rgba(91, 164, 212, 0.05));
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            margin-bottom: 26px;
+        }
+
+        .exec-summary-card p {
+            color: var(--text);
+            font-size: .95rem;
+            line-height: 1.72;
+        }
+
+        .exec-pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .pillar-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px;
+            transition: border-color .25s, background .25s, transform .25s;
+        }
+
+        .pillar-card:hover {
+            border-color: var(--border-gold);
+            background: var(--gold-dim);
+            transform: translateY(-3px);
+        }
+
+        .pillar-card h4 {
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pillar-card p {
+            font-size: .84rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        /* ─── BULLETS ─── */
+        .bullet-list {
+            list-style: none;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 18px;
+            font-size: .88rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .bullet-list li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: .6rem;
+            top: 5px;
+        }
+
+        .bullet-list li strong {
+            color: var(--text);
+        }
+
+        /* ─── TIMELINE ─── */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dim));
+            border-radius: 2px;
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 36px;
+        }
+
+        .tl-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: -28px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2.5px solid var(--gold);
+            box-shadow: 0 0 8px var(--gold-glow);
+            z-index: 2;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tl-item:hover .tl-dot {
+            background: var(--gold);
+            transform: scale(1.4);
+            box-shadow: 0 0 15px var(--gold);
+        }
+
+        .tl-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .tl-role {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .tl-co {
+            display: block;
+            font-size: .88rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-top: 2px;
+        }
+
+        .tl-context {
+            font-size: .82rem;
+            color: var(--muted);
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        .tl-date {
+            font-family: 'Fira Code', monospace;
+            font-size: .74rem;
+            font-weight: 500;
+            color: var(--muted);
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            padding: 3px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            align-self: flex-start;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            margin-top: 12px;
+            transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--border-gold);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+        }
+
+        .milestone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .milestone-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 15px;
+            transition: border-color .25s, background .25s, transform .25s;
+        }
+
+        .milestone-item:hover {
+            border-color: var(--border-gold);
+            background: var(--gold-dim);
+            transform: translateY(-2px);
+        }
+
+        .milestone-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .milestone-title {
+            font-size: .88rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.35;
+        }
+
+        .milestone-period {
+            font-family: 'Fira Code', monospace;
+            font-size: .68rem;
+            color: var(--gold);
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .milestone-desc {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .toggle-more-btn {
+            margin-top: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--gold-dim);
+            color: var(--gold);
+            border: 1px solid var(--border-gold);
+            padding: 7px 14px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: .78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .toggle-more-btn:hover {
+            background: var(--gold-glow);
+            transform: translateY(-1px);
+        }
+
+        .extra-milestones {
+            display: none;
+        }
+
+        .extra-milestones.open {
+            display: grid;
+        }
+
+        /* ─── INITIATIVES / PROJECTS ─── */
+        .proj-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
+            gap: 20px;
+        }
+
+        .proj-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.3s, transform 0.3s, background 0.3s, box-shadow 0.3s;
+        }
+
+        .proj-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            background: var(--gold-dim);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, 0.14);
+        }
+
+        .proj-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .proj-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: .68rem;
+            font-weight: 500;
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: var(--blue-dim);
+            color: var(--blue);
+            border: 1px solid rgba(91, 164, 212, 0.16);
+        }
+
+        .proj-title {
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .proj-title i {
+            color: var(--text);
+            font-size: .95rem;
+        }
+
+        .proj-desc {
+            font-size: .85rem;
+            color: var(--muted);
+            line-height: 1.55;
+            flex: 1;
+        }
+
+        .proj-desc li {
+            list-style: none;
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 6px;
+        }
+
+        .proj-desc li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .proj-foot {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-done {
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-live {
+            color: var(--blue);
+        }
+
+        /* ─── EXPERTISE / SKILLS ─── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .skill-box {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 18px;
+        }
+
+        .skill-box-title {
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border-radius: var(--radius-sm);
+            font-size: .79rem;
+            font-weight: 600;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            transition: border-color 0.3s, transform 0.3s, background 0.3s, box-shadow 0.3s;
+        }
+
+        .badge:hover {
+            border-color: var(--gold);
+            background: var(--gold-dim);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px var(--gold-glow);
+        }
+
+        /* ─── AWARDS ─── */
+        .award-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .award-card {
+            padding: 22px 18px;
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius);
+            background: linear-gradient(to bottom, var(--gold-dim), rgba(255, 255, 255, 0.01));
+            text-align: center;
+            transition: border-color .25s, transform .25s, box-shadow .25s;
+        }
+
+        .award-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px var(--gold-glow);
+        }
+
+        .award-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gold-dim);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--gold);
+            margin: 0 auto 12px;
+        }
+
+        .award-card h4 {
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .award-card p {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ─── TABLE ─── */
+        .edu-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .edu-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 420px;
+        }
+
+        .edu-table th {
+            text-align: left;
+            padding: 10px 14px;
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--gold);
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .edu-table td {
+            padding: 15px 14px;
+            font-size: .89rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            color: var(--muted);
+        }
+
+        .edu-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .edu-table tr:hover td {
+            background: var(--gold-dim);
+        }
+
+        .edu-table td:first-child {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .edu-score {
+            font-family: 'Fira Code', monospace;
+            font-size: .83rem;
+            font-weight: 500;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .personal-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+        }
+
+        .personal-item span {
+            display: block;
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .personal-item strong {
+            font-size: .9rem;
+            color: var(--text);
+        }
+
+        /* ─── MOBILE BOTTOM NAV ─── */
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(8, 12, 20, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border-gold);
+            z-index: 200;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0 4px;
+        }
+
+        [data-theme="light"] .mobile-bottom-nav {
+            background: rgba(240, 242, 247, 0.96);
+        }
+
+        .mobile-bottom-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .mnav-inner {
+            display: flex;
+            align-items: stretch;
+            height: 100%;
+            min-width: max-content;
+            margin: 0 auto;
+        }
+
+        .mnav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 0 14px;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: .6rem;
+            font-weight: 600;
+            letter-spacing: .4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-top: 2px solid transparent;
+            transition: color .2s, border-color .2s, transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .mnav-btn i {
+            font-size: 1.08rem;
+            transition: transform 0.2s ease;
+        }
+
+        .mnav-btn.active {
+            color: var(--gold);
+            border-top-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .mnav-btn.active i {
+            transform: scale(1.1);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media(max-width:768px) {
+            .layout {
+                grid-template-columns: 1fr;
+                padding: 20px 14px 86px;
+                width: 100%;
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .contact-strip {
+                display: flex;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .mobile-bottom-nav {
+                display: block;
+            }
+
+            .content {
+                padding: 24px 18px;
+                border-radius: var(--radius);
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sec-title {
+                font-size: 1.25rem;
+            }
+
+            .stat-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-val {
+                font-size: 1.4rem;
+            }
+
+            .hero {
+                padding-top: calc(var(--nav-h) + 32px);
+                padding-bottom: 36px;
+            }
+
+            .brand-sub {
+                display: none;
+            }
+        }
+
+        @media(min-width:769px) {
+            .contact-strip {
+                display: none !important;
+            }
+
+            .mobile-bottom-nav {
+                display: none !important;
+            }
+        }
+
+        @supports(padding-bottom:env(safe-area-inset-bottom)) {
+            .mobile-bottom-nav {
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="dark">
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- NAV -->
+    <nav class="header-nav">
+        <a class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})" href="#">
+            <img src="profile.jpeg" alt="Bhavin Kothari" class="brand-avatar"
+                onerror="this.src='https://ui-avatars.com/api/?name=Bhavin+Kothari&background=c9a84c&color=000'">
+            <div class="brand-name">
+                BHAVIN <em>KOTHARI</em>
+                <span class="brand-sub">CIO &amp; Omnichannel Leader</span>
+            </div>
+        </a>
+        <div class="nav-right">
+            <button class="btn-theme" aria-label="Toggle theme" onclick="toggleTheme()">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </button>
+            <a href="Bhavin_Kothari_Profile%20Mar_2026%20v1.pdf" target="_blank" class="btn-cv">
+                <i class="fas fa-file-pdf"></i><span>Profile PDF</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-badge-row">
+            <span class="accolade-pill"><i class="fas fa-trophy"></i> Top Most Retail Minds 2024 – Asia Retail Congress</span>
+            <span class="accolade-pill"><i class="fas fa-award"></i> Images Excellence Award – Digitally Integrated Retailer</span>
+            <span class="accolade-pill"><i class="fas fa-star"></i> Phygital Retail – Top 60 Digital Icon</span>
+        </div>
+        <h1 class="hero-name">Bhavin Kothari</h1>
+        <div class="hero-role">
+            <span id="typewrite"></span><span class="cursor"></span>
+        </div>
+        <p class="hero-bio">
+            Omnichannel Technology &amp; Business Leader with ~29 years of core IT experience (17+ years in executive
+            leadership), currently serving as <strong>CIO &amp; Head of Supply Chain &amp; Logistics</strong> at
+            <strong>Ace Turtle</strong> — driving enterprise IT transformation, proprietary SaaS ("Rubicon"), AI/GenAI
+            adoption, and high-ROI supply chain excellence.
+        </p>
+        <div class="hero-brands">
+            <span class="hero-brands-label">Portfolio &amp; Scale:</span>
+            <span class="brand-chip">Lee</span>
+            <span class="brand-chip">Wrangler</span>
+            <span class="brand-chip">G-Star</span>
+            <span class="brand-chip">Dockers</span>
+            <span class="brand-chip">Toys R Us</span>
+            <span class="brand-chip">Lifestyle</span>
+            <span class="brand-chip">Max Fashion</span>
+            <span class="brand-chip">Home Centre</span>
+        </div>
+    </header>
+
+    <!-- MOBILE CONTACT STRIP -->
+    <div class="contact-strip">
+        <a href="mailto:Kotharibhavin@gmail.com" class="contact-pill">
+            <i class="fas fa-envelope"></i> Email
+        </a>
+        <a href="tel:+919972744655" class="contact-pill">
+            <i class="fas fa-phone"></i> +91 99727 44655
+        </a>
+        <a href="Bhavin_Kothari_Profile%20Mar_2026%20v1.pdf" target="_blank" class="contact-pill">
+            <i class="fas fa-file-pdf"></i> Resume PDF
+        </a>
+    </div>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <div class="profile-mini">
+                    <img src="profile.jpeg" alt="Bhavin Kothari"
+                        onerror="this.src='https://ui-avatars.com/api/?name=Bhavin+Kothari&background=c9a84c&color=000'">
+                    <div class="profile-mini-info">
+                        <h3>Bhavin Kothari</h3>
+                        <span>CIO &amp; Head of Supply Chain</span>
+                    </div>
+                </div>
+                <div class="sidebar-label"><i class="fas fa-signal"></i> Contact</div>
+                <div class="contact-list">
+                    <a href="mailto:Kotharibhavin@gmail.com" class="contact-link">
+                        <i class="fas fa-envelope"></i> Kotharibhavin@gmail.com
+                    </a>
+                    <a href="tel:+919972744655" class="contact-link">
+                        <i class="fas fa-phone"></i> +91-99727-44655
+                    </a>
+                    <div class="contact-link" style="cursor:default;transform:none;">
+                        <i class="fas fa-location-dot"></i> Bengaluru, India
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-nav-group">
+                <div class="sidebar-label" style="padding-left: 16px; margin-bottom: 4px;"><i
+                        class="fas fa-compass"></i> Navigate</div>
+                <div class="sidebar-nav" role="navigation" aria-label="Content navigation">
+                    <button class="side-tab active" data-tab="overview"><i class="fas fa-chart-line"></i>
+                        Executive Summary</button>
+                    <button class="side-tab" data-tab="experience"><i class="fas fa-briefcase"></i>
+                        Career Journey</button>
+                    <button class="side-tab" data-tab="initiatives"><i class="fas fa-rocket"></i>
+                        Key Transformations</button>
+                    <button class="side-tab" data-tab="expertise"><i class="fas fa-layer-group"></i>
+                        Expertise &amp; Stack</button>
+                    <button class="side-tab" data-tab="awards"><i class="fas fa-award"></i>
+                        Awards &amp; Recognition</button>
+                    <button class="side-tab" data-tab="education"><i class="fas fa-university"></i>
+                        Education &amp; Profile</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENT -->
+        <main class="content" id="content-main">
+
+            <!-- EXECUTIVE SUMMARY -->
+            <section id="overview" class="panel active">
+                <h2 class="sec-title"><span class="ico"><i class="fas fa-chart-line"></i></span> Executive Summary &amp;
+                    Impact</h2>
+
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <span class="stat-val" data-target="29" data-suffix="+">29+</span>
+                        <span class="stat-label">Years in Core IT</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val" data-target="17" data-suffix="+">17+</span>
+                        <span class="stat-label">Years Leadership</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val" data-target="500" data-suffix="+">500+</span>
+                        <span class="stat-label">Retail Stores Scaled</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val" data-target="40" data-suffix="M+">40M+</span>
+                        <span class="stat-label">Loyalty Members</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val" data-target="1.5" data-decimal data-prefix="$" data-suffix="B+">$1.5B+</span>
+                        <span class="stat-label">Turnover Supported</span>
+                    </div>
+                </div>
+
+                <div class="exec-summary-card">
+                    <p>
+                        Result-driven people manager and strategic business leader with a proven track record of
+                        delivering time-bound, cost-effective, secure, and customer-centric technology ecosystems that
+                        accelerate ROI. Experienced across <strong>B2C/B2B Omnichannel Retail, SaaS Product Engineering,
+                            Supply Chain &amp; Logistics, AI/ML &amp; GenAI Transformation, Enterprise ERP, Information
+                            Security (PCIDSS)</strong>, and global IT partner governance.
+                    </p>
+                </div>
+
+                <div class="exec-pillars">
+                    <div class="pillar-card">
+                        <h4><i class="fas fa-cubes"></i> Omnichannel &amp; SaaS Leadership</h4>
+                        <p>Spearheading Ace Turtle's proprietary SaaS platform <strong>"Rubicon"</strong> (CMS, OMS,
+                            WMS, LMS, IMS, Connect) and D2C web-shops for Lee, Wrangler, G-Star, Dockers &amp; Toys R Us,
+                            following 3 omni launches at Landmark Group across 25,000+ pin-codes.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h4><i class="fas fa-brain"></i> Practical AI, GenAI &amp; CV</h4>
+                        <p>Deployed GenAI product descriptions, synthetic-model photoshoots, automated price crawlers,
+                            AI camera footfall &amp; heatmaps, RF-id Smart Mirrors, Electronic Shelf Labels, and
+                            ARIMA/SARIMA/Prophet demand forecasting.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h4><i class="fas fa-truck-fast"></i> Supply Chain &amp; Cost ROI</h4>
+                        <p>Reduced in-transit shortages to <strong>&lt;0.15%</strong> across 500+ store doors, achieved
+                            <strong>40%/month</strong> AWS/GCP cloud cost optimization, and drove ITIL 18×7×365 call
+                            centre SLAs above <strong>98%</strong>.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h4><i class="fas fa-users-gear"></i> High-Trust People Leader</h4>
+                        <p>Led 24+ core professionals from IIT / IIM / ICAI backgrounds alongside 100+ outsourced
+                            specialists with industry-low attrition, weekly review transparency, and strong global SI
+                            partner ecosystems.</p>
+                    </div>
+                </div>
+
+                <h3 class="sub-heading"><i class="fas fa-check-double"></i> Key Career Accomplishments</h3>
+                <ul class="bullet-list">
+                    <li><strong>Enterprise IT &amp; Supply Chain at Ace Turtle:</strong> Leading enterprise IT, SaaS
+                        product &amp; engineering teams, and B2C/B2B distribution, supply chain, and online fulfillment
+                        operations.</li>
+                    <li><strong>Landmark Group ERP Backbone:</strong> Led Oracle Retail ERP implementation (2010–11)
+                        powering 500+ stores, 20+ warehouses, and <strong>$1.5B+ annual turnover</strong> across India.
+                    </li>
+                    <li><strong>Omnichannel E-Commerce &amp; Loyalty Scale:</strong> Launched online platforms
+                        (Lifestylestores.com, Maxfashion.in, Homecentre.in) serving 25,000+ pin-codes and architected
+                        <strong>Landmark Rewards</strong> handling 40M+ customer records across online/offline
+                        channels.</li>
+                    <li><strong>Data, Analytics &amp; Enterprise Platforms:</strong> Delivered 20+ TB Oracle Data
+                        Warehouse (30%+ YoY growth), Ramco HRMS &amp; Payroll for 20,000+ employees, 500+ vendor
+                        collaboration portal, and timely pan-India GST rollout.</li>
+                    <li><strong>Governance &amp; Partner Strategy:</strong> Built 5-year IT strategic roadmaps, PMO
+                        toll-gate ROI governance, Sales-to-IT cost ratio optimization, and IT partner consolidation
+                        delivering major Capex &amp; Opex savings.</li>
+                </ul>
+            </section>
+
+            <!-- CAREER JOURNEY -->
+            <section id="experience" class="panel">
+                <h2 class="sec-title"><span class="ico"><i class="fas fa-briefcase"></i></span> Career Journey
+                    (1997 – Present)</h2>
+                <div class="timeline">
+
+                    <!-- ACE TURTLE -->
+                    <div class="tl-item">
+                        <div class="tl-dot"></div>
+                        <div class="tl-meta">
+                            <div>
+                                <div class="tl-role">CIO &amp; Head of Supply Chain, Logistics &amp; Online Fulfillment</div>
+                                <span class="tl-co">Ace Turtle Omni Ltd / August Purple Services Pvt. Ltd. · Bengaluru</span>
+                                <p class="tl-context">Major licensed brand retailer (Lee, Wrangler, G-Star, Dockers,
+                                    Toys R Us, Babies R Us) and omnichannel SaaS provider.</p>
+                            </div>
+                            <span class="tl-date">Dec 2022 – Present</span>
+                        </div>
+                        <div class="card">
+                            <div class="milestone-grid" style="margin-top:0;">
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Proprietary SaaS "Rubicon"</span>
+                                        <span class="milestone-period">Ongoing</span>
+                                    </div>
+                                    <p class="milestone-desc">Leading product &amp; engineering across CMS, OMS, WMS,
+                                        LMS, IMS, and "Connect" store mobility with continuous AI/ML capabilities.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">D2C Web-Shops &amp; GenAI</span>
+                                        <span class="milestone-period">Ongoing</span>
+                                    </div>
+                                    <p class="milestone-desc">Migrated Lee.in, Wrangler.in, GStar.in from Magento to
+                                        React; launched GenAI product descriptions, price competitiveness crawler,
+                                        review consolidation, same/next-day delivery &amp; omni-pricing.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Digital Flagship Stores</span>
+                                        <span class="milestone-period">Ongoing</span>
+                                    </div>
+                                    <p class="milestone-desc">Launched Lee Brigade &amp; Wrangler Indiranagar stores
+                                        with Smart Mirrors, RF-id, Electronic Shelf Labels, Digital VM, Lee Studio,
+                                        and AI Camera footfall &amp; heatmaps.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Supply Chain &amp; Fulfillment</span>
+                                        <span class="milestone-period">Ongoing</span>
+                                    </div>
+                                    <p class="milestone-desc">Cut in-transit shortages below <strong>0.15%</strong>
+                                        across 500+ retail doors; onboarded SLA-optimized 3PLs, automated Reverse
+                                        Manifestation, CCTV SPF claims &amp; storage optimization.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Cloud Cost Optimization</span>
+                                        <span class="milestone-period">Jan 2023+</span>
+                                    </div>
+                                    <p class="milestone-desc">Drove <strong>40% monthly cost reduction</strong> across
+                                        AWS &amp; GCP infrastructure with ongoing FinOps tuning.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Microsoft Dynamics ERP &amp; O365</span>
+                                        <span class="milestone-period">2022 – 2023</span>
+                                    </div>
+                                    <p class="milestone-desc">Stabilized and drove cross-functional adoption of Dynamics
+                                        ERP; migrated org-wide Google Workspace to Microsoft Office 365; aligned 3-year
+                                        enterprise tech roadmap.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LIFESTYLE / LANDMARK GROUP -->
+                    <div class="tl-item">
+                        <div class="tl-dot"></div>
+                        <div class="tl-meta">
+                            <div>
+                                <div class="tl-role">Senior Vice President – IT (SVP-IT)</div>
+                                <span class="tl-co">Lifestyle International Pvt. Ltd. (Landmark Group India) · Bengaluru</span>
+                                <p class="tl-context">Flagship fashion, value retail, home &amp; F&amp;B conglomerate
+                                    (Lifestyle, Max, Home Centre, Easybuy, Splash, Krispy Kreme, Spar, Melange, Bossini)
+                                    spanning owned stores, franchisee networks, D2C &amp; marketplaces.</p>
+                            </div>
+                            <span class="tl-date">Aug 2007 – Dec 2022</span>
+                        </div>
+                        <div class="card">
+                            <div class="milestone-grid" style="margin-top:0;">
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Omnichannel Platforms (IBM Sterling)</span>
+                                        <span class="milestone-period">2016 – 2022</span>
+                                    </div>
+                                    <p class="milestone-desc">Launched Lifestylestores.com, Maxfashion.in &amp;
+                                        Homecentre.in with Click &amp; Collect, Deliver from Store, Return to Store,
+                                        Single View of Inventory/Order/Customer.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Board Planning, AJIO &amp; Max-Buddy</span>
+                                        <span class="milestone-period">2021 – 2022</span>
+                                    </div>
+                                    <p class="milestone-desc">Implemented Board Retail Planning, Reliance AJIO
+                                        marketplace launch, and Max-Buddy Scan &amp; Go + Endless Aisle store
+                                        experiences.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Marketplace Integrations &amp; QA-QC</span>
+                                        <span class="milestone-period">2019 – 2020</span>
+                                    </div>
+                                    <p class="milestone-desc">Tightly integrated Amazon, Flipkart (Gold Seller Badge in
+                                        &lt;6 mos) &amp; Myntra (Best Seller Implementation Award); deployed Blue Kaktus
+                                        field QA-QC &amp; One Direct NPS cloud.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Store Front-End Experience</span>
+                                        <span class="milestone-period">2018 – 2019</span>
+                                    </div>
+                                    <p class="milestone-desc">Transformed Lifestyle's Top 20 Experience Stores with
+                                        Self-Checkout Kiosks, Mobile POS, Trial Room tech, Lifestyle Edge/Buddy &amp;
+                                        Dual Displays.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Landmark Rewards (40M+ Base)</span>
+                                        <span class="milestone-period">2015 – 2016</span>
+                                    </div>
+                                    <p class="milestone-desc">Architected India's largest retail loyalty program across
+                                        all Landmark banners with Instant Personalized Coupons &amp; Campaign
+                                        Orchestration.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Oracle Retail ERP Transformation</span>
+                                        <span class="milestone-period">2010 – 2012</span>
+                                    </div>
+                                    <p class="milestone-desc">Led Landmark India's core retail ERP rollout (Master Data,
+                                        OTB, Procurement, WMS, Merchandising, POS, Sales Audit &amp; Oracle Financials)
+                                        across 500+ stores.</p>
+                                </div>
+                            </div>
+
+                            <div class="milestone-grid extra-milestones" id="landmark-extra">
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Goldratt TOC &amp; GST Rollout</span>
+                                        <span class="milestone-period">2016 – 2018</span>
+                                    </div>
+                                    <p class="milestone-desc">Implemented DBM &amp; Variety Management for Max/Easybuy
+                                        and delivered pan-India agile GST integration across all online/offline systems.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">20+ TB Enterprise Data Warehouse</span>
+                                        <span class="milestone-period">2014 – 2016</span>
+                                    </div>
+                                    <p class="milestone-desc">Built Oracle Exadata EDW with interactive dashboards,
+                                        alerts &amp; schedulers serving all business groups.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Stylus Mobility &amp; Newgen DMS</span>
+                                        <span class="milestone-period">2015 – 2016</span>
+                                    </div>
+                                    <p class="milestone-desc">Launched shop-floor Staff Mobility app ("Stylus") and
+                                        Newgen workflow automation for Vendor Onboarding, Payables, Capex &amp; OTB
+                                        approvals.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Oracle Hyperion &amp; Vendor Portal</span>
+                                        <span class="milestone-period">2013 – 2015</span>
+                                    </div>
+                                    <p class="milestone-desc">Enterprise P&amp;L/Budgeting with Hyperion EPM and
+                                        real-time collaboration portal for 500+ private-label manufacturing vendors.</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">Wholesale, TIC Loyalty &amp; Ramco HR</span>
+                                        <span class="milestone-period">2008 – 2013</span>
+                                    </div>
+                                    <p class="milestone-desc">Wholesale/Franchisee automation, TIC Loyalty + Gift Card
+                                        (with Standard Chartered Bank), and pan-India Ramco HRMS/Payroll (20k+ staff).</p>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-head">
+                                        <span class="milestone-title">IT Governance, Security &amp; Automation</span>
+                                        <span class="milestone-period">Ongoing</span>
+                                    </div>
+                                    <p class="milestone-desc">5-Year IT Roadmap (with Infosys), Monthly Steering &amp;
+                                        ROI Toll-Gate model, Put-to-Light sorting, OCR payables, PCIDSS, DLP, DR drills
+                                        &amp; IBM ITIL Helpdesk (95%+ SLA).</p>
+                                </div>
+                            </div>
+
+                            <button class="toggle-more-btn" id="landmark-toggle" onclick="toggleLandmarkMore()">
+                                <i class="fas fa-chevron-down"></i> Show All 12 Landmark Milestones
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ASWAN INTERNATIONAL -->
+                    <div class="tl-item">
+                        <div class="tl-dot"></div>
+                        <div class="tl-meta">
+                            <div>
+                                <div class="tl-role">Manager – IT (Joined as Software Engineer)</div>
+                                <span class="tl-co">Aswan International Engineering LLC (Al-Shirawi Group) · Dubai, UAE</span>
+                                <p class="tl-context">UAE conglomerate spanning PVC/UPVC/CPVC manufacturing, armored
+                                    steel, marine &amp; oilfield repair/reconditioning, ship chandelling &amp; bulk
+                                    transport.</p>
+                            </div>
+                            <span class="tl-date">Nov 2000 – Aug 2007</span>
+                        </div>
+                        <div class="card">
+                            <ul class="bullet-list" style="margin-top:0;">
+                                <li><strong>CNC Machine Integration (2006–07):</strong> Integrated CNC machinery for
+                                    automated shift and production data capture at Modern Plastic Industry.</li>
+                                <li><strong>Corporate Web Presence (2005):</strong> Led development and hosting of
+                                    <code>www.aswan.com</code>, <code>www.mpi.ae</code>, and
+                                    <code>www.oasis-weartech.com</code>.</li>
+                                <li><strong>Marine &amp; Oil Repair Work-Order System (2002–04):</strong> Built end-to-end
+                                    global drawing repository, welding/plating/nitriding/grinding workflow estimation,
+                                    costing &amp; capacity scheduling.</li>
+                                <li><strong>Jebel Ali Mega-Plant Migration (2003):</strong> Led full IT infrastructure
+                                    setup in Dubai Investment Park — fiber cabling, NAS 2000, Alcatel Omni-PCX EPABX,
+                                    PoE, hardware firewall, CCTV, Lotus Domino &amp; RightFax.</li>
+                                <li><strong>Process Manufacturing ERP (2001–02):</strong> Developed end-to-end plastic
+                                    manufacturing system covering BOM, costing, MTS/MTO planning, TPM &amp; OEE loss
+                                    management.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- EMIRATES COMPUTER SERVICES -->
+                    <div class="tl-item">
+                        <div class="tl-dot"></div>
+                        <div class="tl-meta">
+                            <div>
+                                <div class="tl-role">Software Programmer</div>
+                                <span class="tl-co">Emirates Computer Services Pvt. Ltd. · Ahmedabad, India</span>
+                                <p class="tl-context">Software development arm for Aptech Computers building accounting,
+                                    stock exchange trading, and hospitality systems.</p>
+                            </div>
+                            <span class="tl-date">Jul 1997 – Nov 2000</span>
+                        </div>
+                        <div class="card">
+                            <ul class="bullet-list" style="margin-top:0;">
+                                <li><strong>DMAT System (2000):</strong> Built trading screens for an offline DMAT
+                                    Management System for Shah Investors Pvt. Ltd.</li>
+                                <li><strong>Fast-Track Accounting Product (1998–99):</strong> Core FoxPro developer for
+                                    continuous enhancements on the "Fast-Track" accounting suite.</li>
+                                <li><strong>Faculty Trainer (1997–98):</strong> Delivered technical training to Aptech
+                                    faculties on Visual Basic 6 and PowerBuilder 6.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- KEY TRANSFORMATIONS -->
+            <section id="initiatives" class="panel">
+                <h2 class="sec-title"><span class="ico"><i class="fas fa-rocket"></i></span> Signature Platforms &amp;
+                    Transformations</h2>
+                <div class="proj-grid">
+
+                    <div class="proj-card">
+                        <div class="proj-tags">
+                            <span class="proj-tag">SaaS</span><span class="proj-tag">React</span>
+                            <span class="proj-tag">OMS / WMS</span><span class="proj-tag">D2C</span>
+                        </div>
+                        <h3 class="proj-title"><i class="fas fa-cubes"></i> Rubicon SaaS &amp; D2C Engine</h3>
+                        <div class="proj-desc">
+                            <ul>
+                                <li>End-to-end proprietary retail SaaS covering CMS, OMS, WMS, LMS, IMS, and "Connect"
+                                    store mobility.</li>
+                                <li>Migrated Lee.in, Wrangler.in &amp; GStar.in from Magento to React with same/next-day
+                                    delivery and integrated omni-pricing.</li>
+                                <li>Unified marketplace feeds across Amazon, Flipkart, Myntra &amp; AJIO.</li>
+                            </ul>
+                        </div>
+                        <div class="proj-foot">
+                            <span class="status-done status-live"><i class="fas fa-bolt"></i> Ace Turtle · Live</span>
+                        </div>
+                    </div>
+
+                    <div class="proj-card">
+                        <div class="proj-tags">
+                            <span class="proj-tag">GenAI</span><span class="proj-tag">Computer Vision</span>
+                            <span class="proj-tag">Prophet / ARIMA</span><span class="proj-tag">RF-id</span>
+                        </div>
+                        <h3 class="proj-title"><i class="fas fa-microchip"></i> AI, GenAI &amp; Phygital Stores</h3>
+                        <div class="proj-desc">
+                            <ul>
+                                <li>AI-enabled synthetic model photoshoots &amp; GPT-based non-plagiarizing SEO product
+                                    descriptions and social content.</li>
+                                <li>CV footfall counting, heatmaps, customer profiling &amp; object identification at
+                                    Lee/Wrangler flagship stores.</li>
+                                <li>RF-id Smart Mirrors, Electronic Shelf Labels, Endless Aisles &amp; ML demand
+                                    forecasting.</li>
+                            </ul>
+                        </div>
+                        <div class="proj-foot">
+                            <span class="status-done status-live"><i class="fas fa-bolt"></i> Production Rollout</span>
+                        </div>
+                    </div>
+
+                    <div class="proj-card">
+                        <div class="proj-tags">
+                            <span class="proj-tag">IBM Sterling</span><span class="proj-tag">25k+ Pin-Codes</span>
+                            <span class="proj-tag">Omnichannel</span>
+                        </div>
+                        <h3 class="proj-title"><i class="fas fa-store"></i> Landmark Omnichannel Stack</h3>
+                        <div class="proj-desc">
+                            <ul>
+                                <li>Delivered 3 flagship omni platforms: Lifestyle, Max Fashion &amp; Home Centre.</li>
+                                <li>Enabled Click &amp; Collect, Deliver from Store, Return to Store, and Single View of
+                                    Inventory, Order &amp; Customer.</li>
+                                <li>Transformed Top 20 Experience Stores with Self-Checkout Kiosks &amp; Mobile POS.</li>
+                            </ul>
+                        </div>
+                        <div class="proj-foot">
+                            <span class="status-done"><i class="fas fa-circle-check"></i> Landmark Group</span>
+                        </div>
+                    </div>
+
+                    <div class="proj-card">
+                        <div class="proj-tags">
+                            <span class="proj-tag">40M+ Users</span><span class="proj-tag">Responsys</span>
+                            <span class="proj-tag">Capillary</span><span class="proj-tag">RFM Analytics</span>
+                        </div>
+                        <h3 class="proj-title"><i class="fas fa-heart"></i> Landmark Rewards &amp; CRM</h3>
+                        <div class="proj-desc">
+                            <ul>
+                                <li>India's largest retail loyalty program across 9+ brands with 40M+ members and
+                                    Standard Chartered / SBI alliances.</li>
+                                <li>Real-time personalized coupons, A/B testing, MoEngage, One-Direct NPS &amp; campaign
+                                    orchestration.</li>
+                                <li>Advanced RFM, market basket, catchment, spatial &amp; cannibalization analytics.</li>
+                            </ul>
+                        </div>
+                        <div class="proj-foot">
+                            <span class="status-done"><i class="fas fa-circle-check"></i> 40M+ Scale</span>
+                        </div>
+                    </div>
+
+                    <div class="proj-card">
+                        <div class="proj-tags">
+                            <span class="proj-tag">Oracle Retail</span><span class="proj-tag">Dynamics F&amp;O</span>
+                            <span class="proj-tag">Exadata</span><span class="proj-tag">Hyperion</span>
+                        </div>
+                        <h3 class="proj-title"><i class="fas fa-database"></i> Enterprise ERP &amp; 20TB EDW</h3>
+                        <div class="proj-desc">
+                            <ul>
+                                <li>Oracle Retail 12.0.10 Suite (ORMS, ORSIM, ORWMS, POS) supporting 500+ stores &amp;
+                                    $1.5B+ turnover.</li>
+                                <li>20+ TB Enterprise Data Warehouse on Oracle Exadata with 30%+ YoY volume growth.</li>
+                                <li>Goldratt TOC replenishment, Board planning, Put-to-Light sorting &amp; OCR payables.</li>
+                            </ul>
+                        </div>
+                        <div class="proj-foot">
+                            <span class="status-done"><i class="fas fa-circle-check"></i> Enterprise Core</span>
+                        </div>
+                    </div>
+
+                    <div class="proj-card">
+                        <div class="proj-tags">
+                            <span class="proj-tag">AWS / GCP</span><span class="proj-tag">PCIDSS</span>
+                            <span class="proj-tag">ITIL 98% SLA</span><span class="proj-tag">FinOps</span>
+                        </div>
+                        <h3 class="proj-title"><i class="fas fa-shield-halved"></i> Cloud FinOps &amp; IT Governance</h3>
+                        <div class="proj-desc">
+                            <ul>
+                                <li>40%/month Cloud Cost Optimization across AWS &amp; GCP; Hybrid Cloud vs. On-Prem
+                                    architecture strategy.</li>
+                                <li>Annual PCIDSS recertification, Identity Management, DLP, encryption &amp; annual DR
+                                    drills.</li>
+                                <li>5-year IT Roadmaps, ROI Toll-Gate PMO, and 18×7×365 service desk above 98% SLA.</li>
+                            </ul>
+                        </div>
+                        <div class="proj-foot">
+                            <span class="status-done status-live"><i class="fas fa-bolt"></i> Continuous</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- EXPERTISE & STACK -->
+            <section id="expertise" class="panel">
+                <h2 class="sec-title"><span class="ico"><i class="fas fa-layer-group"></i></span> Areas of Expertise
+                    &amp; Technology Stack</h2>
+                <div class="skills-grid">
+
+                    <div class="skill-box">
+                        <div class="skill-box-title"><i class="fas fa-sitemap"></i> IT Leadership &amp; Governance</div>
+                        <div class="badges">
+                            <span class="badge">5-Yr IT Roadmaps</span>
+                            <span class="badge">Annual Budgets &amp; ROI</span>
+                            <span class="badge">PMO &amp; Change Board</span>
+                            <span class="badge">Steering Committees</span>
+                            <span class="badge">IT Outsourcing &amp; FinOps</span>
+                            <span class="badge">Org Restructuring</span>
+                            <span class="badge">Vendor Negotiation</span>
+                            <span class="badge">Team &amp; Career Uplift</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <div class="skill-box-title"><i class="fas fa-robot"></i> AI / ML / GenAI &amp; Phygital</div>
+                        <div class="badges">
+                            <span class="badge">GenAI Product Copy &amp; SEO</span>
+                            <span class="badge">Synthetic Model Shoots</span>
+                            <span class="badge">CV Footfall &amp; Heatmaps</span>
+                            <span class="badge">ARIMA / SARIMA / Prophet</span>
+                            <span class="badge">Price Web Crawlers</span>
+                            <span class="badge">RF-id Smart Mirrors</span>
+                            <span class="badge">Electronic Shelf Labels</span>
+                            <span class="badge">Endless Aisles</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <div class="skill-box-title"><i class="fas fa-cubes"></i> ERP, Retail &amp; SaaS Suites</div>
+                        <div class="badges">
+                            <span class="badge">Oracle Retail 12 Suite</span>
+                            <span class="badge">Oracle EBS &amp; Hyperion</span>
+                            <span class="badge">IBM Sterling Commerce</span>
+                            <span class="badge">MS Dynamics F&amp;O</span>
+                            <span class="badge">Rubicon SaaS (OMS/WMS)</span>
+                            <span class="badge">Power BI</span>
+                            <span class="badge">Ramco HR &amp; GreytHR</span>
+                            <span class="badge">Newgen DMS</span>
+                            <span class="badge">Goldratt TOC</span>
+                            <span class="badge">Bamboo Rose PLM</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <div class="skill-box-title"><i class="fas fa-chart-pie"></i> CRM &amp; Customer Analytics</div>
+                        <div class="badges">
+                            <span class="badge">Oracle Responsys</span>
+                            <span class="badge">Capillary</span>
+                            <span class="badge">MoEngage</span>
+                            <span class="badge">One-Direct NPS</span>
+                            <span class="badge">RFM &amp; Basket Analysis</span>
+                            <span class="badge">Catchment &amp; Spatial</span>
+                            <span class="badge">A/B Testing</span>
+                            <span class="badge">Dynamic Coupons</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <div class="skill-box-title"><i class="fas fa-server"></i> Infrastructure, Cloud &amp; Security</div>
+                        <div class="badges">
+                            <span class="badge"><i class="fab fa-aws" style="color:#ff9900"></i> AWS</span>
+                            <span class="badge"><i class="fab fa-google" style="color:#4285f4"></i> GCP</span>
+                            <span class="badge">Oracle Exadata</span>
+                            <span class="badge">IBM AIX Power</span>
+                            <span class="badge">PCIDSS Compliance</span>
+                            <span class="badge">DLP &amp; Identity Mgmt</span>
+                            <span class="badge">BCP &amp; DR Drills</span>
+                            <span class="badge">ITIL Service Desk</span>
+                            <span class="badge">Microsoft 365</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <div class="skill-box-title"><i class="fas fa-handshake"></i> Global IT Partners &amp; Verticals</div>
+                        <div class="badges">
+                            <span class="badge">Oracle</span>
+                            <span class="badge">Infosys</span>
+                            <span class="badge">TCS</span>
+                            <span class="badge">Cognizant</span>
+                            <span class="badge">Wipro</span>
+                            <span class="badge">IBM</span>
+                            <span class="badge">EY / KPMG / PwC</span>
+                            <span class="badge">Zensar &amp; ITC</span>
+                            <span class="badge">D2C &amp; Marketplaces</span>
+                            <span class="badge">Supply Chain &amp; Logistics</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- AWARDS & RECOGNITION -->
+            <section id="awards" class="panel">
+                <h2 class="sec-title"><span class="ico"><i class="fas fa-trophy"></i></span> Industry Awards &amp;
+                    Leadership Recognition</h2>
+
+                <div class="award-grid">
+                    <div class="award-card">
+                        <div class="award-icon"><i class="fas fa-crown"></i></div>
+                        <h4>Top Most Retail Minds 2024</h4>
+                        <p>Honoured by the Asia Retail Congress for pioneering omnichannel technology leadership.</p>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-icon"><i class="fas fa-award"></i></div>
+                        <h4>Images Excellence Award</h4>
+                        <p>Recognized in the category of <em>Digitally Integrated Retailer</em> for seamless phygital
+                            execution.</p>
+                    </div>
+                    <div class="award-card">
+                        <div class="award-icon"><i class="fas fa-star"></i></div>
+                        <h4>Top 60 Digital Icon</h4>
+                        <p>Featured among the Top 60 Digital Icons at the Phygital Retail Convention.</p>
+                    </div>
+                </div>
+
+                <h3 class="sub-heading"><i class="fas fa-medal"></i> Executive Milestones &amp; Honours</h3>
+                <ul class="bullet-list">
+                    <li><strong>Excellence in Leadership Award (Ace Turtle):</strong> Within 5 months of joining,
+                        entrusted with heading the entire Supply Chain &amp; Logistics function as an expanded mandate.
+                    </li>
+                    <li><strong>Oracle Global Retail Customer Advisory Board:</strong> Invited member advising Oracle's
+                        global retail product direction.</li>
+                    <li><strong>Landmark Group Global Talent Retention Program:</strong> Selected <strong>3
+                            consecutive times</strong> (each a 5-year cycle) under Landmark Group's global long-term
+                        retention program.</li>
+                    <li><strong>Marketplace Excellence:</strong> Received the <em>Best Seller Implementation Award</em>
+                        from Myntra and earned the <em>Flipkart Gold Seller Badge</em> in under 6 months.</li>
+                    <li><strong>Employee of the Month (April 2007):</strong> Awarded at Aswan International – Al Shirawi
+                        Group, Dubai.</li>
+                    <li><strong>Global Retail Exposure &amp; Authorship:</strong> Authored student courseware for
+                        APTECH; travelled across Hong Kong, Japan, Thailand, UAE, and Sri Lanka with Landmark leadership
+                        for international retail benchmarking.</li>
+                </ul>
+            </section>
+
+            <!-- EDUCATION & PROFILE -->
+            <section id="education" class="panel">
+                <h2 class="sec-title"><span class="ico"><i class="fas fa-university"></i></span> Education, Executive
+                    Programs &amp; Profile</h2>
+                <div class="edu-wrap">
+                    <table class="edu-table">
+                        <thead>
+                            <tr>
+                                <th>Qualification / Program</th>
+                                <th>Specialization</th>
+                                <th>Institution</th>
+                                <th>Period</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Executive Program</td>
+                                <td>Leadership Management</td>
+                                <td>IIM Kolkata</td>
+                                <td><span class="edu-score">2015 – 2016</span></td>
+                            </tr>
+                            <tr>
+                                <td>Executive Leadership</td>
+                                <td>"Welch Way" Leadership</td>
+                                <td>Jack Welch University</td>
+                                <td><span class="edu-score">2016 – 2017</span></td>
+                            </tr>
+                            <tr>
+                                <td>Language Proficiency</td>
+                                <td>IELTS</td>
+                                <td>International Certification</td>
+                                <td><span class="edu-score">2005</span></td>
+                            </tr>
+                            <tr>
+                                <td>Technical Certification</td>
+                                <td>Microsoft Certification</td>
+                                <td>Brainbench Inc.</td>
+                                <td><span class="edu-score">2000</span></td>
+                            </tr>
+                            <tr>
+                                <td>Advanced Diploma (3 Yrs)</td>
+                                <td>Software Engineering</td>
+                                <td>Aptech Computers</td>
+                                <td><span class="edu-score">1995 – 1997</span></td>
+                            </tr>
+                            <tr>
+                                <td>Bachelor of Commerce</td>
+                                <td>Management (B.Com.)</td>
+                                <td>Gujarat University</td>
+                                <td><span class="edu-score">1994 – 1997</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="sub-heading"><i class="fas fa-id-card"></i> Personal Snapshot</h3>
+                <div class="personal-grid">
+                    <div class="personal-item">
+                        <span>Current Base</span>
+                        <strong>Bengaluru, India</strong>
+                    </div>
+                    <div class="personal-item">
+                        <span>Date of Birth</span>
+                        <strong>1st July 1977</strong>
+                    </div>
+                    <div class="personal-item">
+                        <span>Marital Status</span>
+                        <strong>Married</strong>
+                    </div>
+                    <div class="personal-item">
+                        <span>References</span>
+                        <strong>Available on Request</strong>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+        <div class="mnav-inner" id="mnav-inner"></div>
+    </nav>
+
+    <script>
+        // ─── DATA ───
+        const TABS = [
+            { id: 'overview', label: 'Summary', icon: 'fas fa-chart-line' },
+            { id: 'experience', label: 'Career', icon: 'fas fa-briefcase' },
+            { id: 'initiatives', label: 'Impact', icon: 'fas fa-rocket' },
+            { id: 'expertise', label: 'Expertise', icon: 'fas fa-layer-group' },
+            { id: 'awards', label: 'Awards', icon: 'fas fa-award' },
+            { id: 'education', label: 'Education', icon: 'fas fa-university' },
+        ];
+
+        // ─── BUILD MOBILE NAV ───
+        const mnavInner = document.getElementById('mnav-inner');
+        TABS.forEach(t => {
+            const btn = document.createElement('button');
+            btn.className = 'mnav-btn' + (t.id === 'overview' ? ' active' : '');
+            btn.dataset.tab = t.id;
+            btn.innerHTML = `<i class="${t.icon}"></i>${t.label}`;
+            btn.addEventListener('click', () => switchTab(t.id));
+            mnavInner.appendChild(btn);
+        });
+
+        // ─── TAB SWITCHING ───
+        function switchTab(id) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(id)?.classList.add('active');
+
+            document.querySelectorAll('.side-tab').forEach(b => {
+                b.classList.toggle('active', b.dataset.tab === id);
+            });
+            document.querySelectorAll('.mnav-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.tab === id);
+            });
+
+            const activeBtn = mnavInner.querySelector('.mnav-btn.active');
+            if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+            if (id === 'overview') setTimeout(animateCounters, 80);
+
+            if (window.innerWidth <= 768) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                const contentMain = document.getElementById('content-main');
+                if (contentMain) {
+                    const yOffset = -90;
+                    const y = contentMain.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                    window.scrollTo({ top: y, behavior: 'smooth' });
+                }
+            }
+        }
+
+        document.querySelectorAll('.side-tab').forEach(b => {
+            b.addEventListener('click', () => switchTab(b.dataset.tab));
+        });
+
+        // ─── LANDMARK MILESTONES TOGGLE ───
+        function toggleLandmarkMore() {
+            const extra = document.getElementById('landmark-extra');
+            const btn = document.getElementById('landmark-toggle');
+            const isOpen = extra.classList.toggle('open');
+            btn.innerHTML = isOpen
+                ? '<i class="fas fa-chevron-up"></i> Show Fewer Milestones'
+                : '<i class="fas fa-chevron-down"></i> Show All 12 Landmark Milestones';
+        }
+
+        // ─── THEME ───
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            const isLight = body.dataset.theme === 'light';
+            body.dataset.theme = isLight ? 'dark' : 'light';
+            icon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+            localStorage.setItem('bhavin-portfolio-theme', body.dataset.theme);
+            initParticles();
+        }
+        (function applyTheme() {
+            const saved = localStorage.getItem('bhavin-portfolio-theme');
+            if (saved) {
+                document.body.dataset.theme = saved;
+                document.getElementById('theme-icon').className = saved === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+            }
+        })();
+
+        // ─── COUNTER ANIMATION ───
+        function animateCounters() {
+            document.querySelectorAll('.stat-val[data-target]').forEach(el => {
+                const target = parseFloat(el.dataset.target);
+                const isDecimal = el.hasAttribute('data-decimal');
+                const suffix = el.dataset.suffix || '';
+                const prefix = el.dataset.prefix || '';
+                let start = null;
+                const dur = 950;
+                function step(ts) {
+                    if (!start) start = ts;
+                    const p = Math.min((ts - start) / dur, 1);
+                    const ease = 1 - Math.pow(1 - p, 3);
+                    const cur = target * ease;
+                    el.textContent = prefix + (isDecimal ? cur.toFixed(1) : Math.round(cur)) + suffix;
+                    if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            });
+        }
+        setTimeout(animateCounters, 250);
+
+        // ─── TYPEWRITER ───
+        const ROLES = [
+            'CIO & Head of Supply Chain @ Ace Turtle',
+            'Omnichannel Technology & Business Leader',
+            'SaaS Product ("Rubicon") & AI/GenAI Driver',
+            '29+ Years Driving Enterprise Retail ROI',
+        ];
+        let roleIdx = 0, charIdx = 0, deleting = false;
+        const typeEl = document.getElementById('typewrite');
+        function typeStep() {
+            const full = ROLES[roleIdx];
+            if (!deleting) {
+                charIdx++;
+                typeEl.textContent = full.slice(0, charIdx);
+                if (charIdx === full.length) { deleting = true; setTimeout(typeStep, 2200); return; }
+                setTimeout(typeStep, 70 + Math.random() * 45);
+            } else {
+                charIdx--;
+                typeEl.textContent = full.slice(0, charIdx);
+                if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % ROLES.length; setTimeout(typeStep, 400); return; }
+                setTimeout(typeStep, 35);
+            }
+        }
+        typeStep();
+
+        // ─── PARTICLES ───
+        const canvas = document.getElementById('bg-canvas');
+        const ctx2 = canvas.getContext('2d');
+        let pts = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', () => { resize(); initParticles(); });
+
+        function initParticles() {
+            pts = [];
+            const light = document.body.dataset.theme === 'light';
+            const color = light ? 'rgba(154,110,16,' : 'rgba(201,168,76,';
+            const n = Math.min(Math.floor(canvas.width * canvas.height / 14000), 80);
+            for (let i = 0; i < n; i++) {
+                pts.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - .5) * .35,
+                    vy: (Math.random() - .5) * .35,
+                    r: .7 + Math.random() * 1.5,
+                    color,
+                });
+            }
+        }
+        initParticles();
+
+        let mx = null, my = null;
+        window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+        window.addEventListener('mouseleave', () => { mx = null; my = null; });
+
+        function drawParticles() {
+            ctx2.clearRect(0, 0, canvas.width, canvas.height);
+            const light = document.body.dataset.theme === 'light';
+            const lineColor = light ? '154,110,16' : '201,168,76';
+
+            for (let i = 0; i < pts.length; i++) {
+                const p = pts[i];
+                if (mx !== null) {
+                    const dx = p.x - mx, dy = p.y - my;
+                    const d = Math.sqrt(dx * dx + dy * dy);
+                    if (d < 120) { const f = (120 - d) / 120 * 1.5; p.x += dx / d * f; p.y += dy / d * f; }
+                }
+                p.x = (p.x + p.vx + canvas.width) % canvas.width;
+                p.y = (p.y + p.vy + canvas.height) % canvas.height;
+
+                ctx2.beginPath();
+                ctx2.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx2.fillStyle = p.color + '0.5)';
+                ctx2.fill();
+
+                for (let j = i + 1; j < pts.length; j++) {
+                    const q = pts[j];
+                    const dx = p.x - q.x, dy = p.y - q.y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < 12000) {
+                        ctx2.strokeStyle = `rgba(${lineColor},${(1 - d2 / 12000) * 0.1})`;
+                        ctx2.lineWidth = .7;
+                        ctx2.beginPath();
+                        ctx2.moveTo(p.x, p.y); ctx2.lineTo(q.x, q.y);
+                        ctx2.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+    </script>
+</body>
+
+</html>
